@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Veux-tu être ma Valentine ?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="message">Veux-tu être ma Valentine ?</h1>
+
+    <button id="yesButton">Oui</button>
+    <button id="noButton">Non</button>
+
+    <script>
+        let yesClicks = 0;
+        let size = 18;
+
+        const messages = [
+            "T’es sûre 😍 ?",
+            "Cette fois c’est la bonne 💌",
+            "Appuie encore 😏",
+            "Je t’aime, mais appuie encore 🤪",
+            "⚠️ Virus détecté : trop de love en moi pour toi 💥❤️",
+            "Merci d’accepter d’être ma Valentine une deuxième fois 💖 Je t’aime fort petit cœur ❤️"
+        ];
+
+        document.getElementById("noButton").addEventListener("click", function () {
+            this.style.display = "none";
+        });
+
+        document.getElementById("yesButton").addEventListener("click", function () {
+            if (yesClicks < messages.length) {
+                document.getElementById("message").innerText = messages[yesClicks];
+                size += 10;
+                this.style.fontSize = size + "px";
+                this.style.padding = (15 + yesClicks * 5) + "px " + (30 + yesClicks * 10) + "px";
+                yesClicks++;
+            }
+        });
+    </script>
+
+</body>
+</html>
